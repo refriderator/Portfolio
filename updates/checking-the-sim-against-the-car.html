@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Edited with tools/editor. -->
+<html lang="en" data-theme="amazed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checking the sim against the car · Coen Hao</title>
+  <meta name="color-scheme" content="light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../css/tokens.css?v=4">
+  <link rel="stylesheet" href="../css/base.css?v=4">
+  <link rel="stylesheet" href="../css/amazed.css?v=4">
+</head>
+<body>
+  <div class="subpage">
+    <header>
+      <a class="back" href="../index.html#amazed" aria-label="Back to workshop"><span class="back__arrow" aria-hidden="true">&larr;</span>Back</a>
+      <h1 class="amazed__title">Checking the sim against the car</h1>
+      <p class="subpage__meta">
+        <time datetime="2026-12-27">December 27, 2026</time> &middot;
+        <a href="../projects/miata-simulator.html">Miata Simulator</a> &middot;
+        <a href="../projects/nb-miata.html">NB Miata</a>
+      </p>
+    </header>
+
+    <main class="prose">
+      <div class="text-box">
+      <p>Simulator: <a href="https://refriderator.github.io/Double-Wishbone-Simulator/">https://refriderator.github.io/Double-Wishbone-Simulator/</a></p>
+      <p>The simulator is built from measured suspension parts and checked against Mazda&#8217;s published numbers. It has not been checked against my car on the road yet. That is the next job: log a real drive, give the sim the same speed and steering, and write down how far off it is.</p>
+      <p>The project now has two pages. <a href="../projects/nb-miata.html">NB Miata</a> is the car itself, mechanical and electrical. <a href="../projects/miata-simulator.html">Miata Simulator</a> is the car in software, including this test.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/checking-the-sim-against-the-car/1.jpg" alt="The simulator now, with my car loaded." loading="lazy" decoding="async"><figcaption>The simulator now, with my car loaded.</figcaption></figure>
+      <h3>What the sim predicts</h3>
+      <div class="text-box">
+      <p>A steady turn at 40 km/h with my current setup:</p>
+      </div><!--/box-->
+      <div class="table-box">
+      <table><thead><tr><th>Lateral g</th><th>Turn radius</th><th>Steering wheel</th><th>Yaw rate</th><th>Body roll</th></tr></thead><tbody><tr><td>0.2 g</td><td>63 m</td><td>25°</td><td>10 °/s</td><td>0.5°</td></tr><tr><td>0.4 g</td><td>31 m</td><td>51°</td><td>20 °/s</td><td>1.0°</td></tr><tr><td>0.6 g</td><td>21 m</td><td>77°</td><td>30 °/s</td><td>1.5°</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>Roll comes out to about 2.5° per g, and I will test that first. The tire grip in the sim is a typical value, not test data, so it is the part I trust least. Roll does not depend on it: with 15% less grip the sim still says 2.5° per g. It depends on the springs, bars, weight and CG height.</p>
+      </div><!--/box-->
+      <h3>The tasks</h3>
+      <div class="table-box">
+      <table><thead><tr><th></th><th>Task</th><th>Side</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>Log speed, yaw rate and lateral g with a flight controller board and GPS</td><td>Car</td><td>Board flashed, GPS wired in, no drive logged yet</td></tr><tr><td>2</td><td>Drive steady circles both ways at a few speeds</td><td>Car</td><td>Next</td></tr><tr><td>3</td><td>Check the log against itself: in a steady turn, speed × yaw rate equals lateral acceleration</td><td>Sim</td><td>After the drive</td></tr><tr><td>4</td><td>Compare roll per g with the sim&#8217;s 2.5°</td><td>Sim</td><td>After the drive</td></tr><tr><td>5</td><td>Add a steering angle sensor, then compare the steering needed for the same turn</td><td>Both</td><td>Later</td></tr><tr><td>6</td><td>Add rear wheel speed and work out a tire curve from my own car</td><td>Both</td><td>Later</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>Each comparison ends in one number, the error in percent. If roll is off, I look at the springs, bars and CG height. If roll is right but steering is off, I look at the tires.</p>
+      </div><!--/box-->
+      <h3>What could throw it off</h3>
+      <div class="text-box">
+      <ul>
+      <li>The sim car weighs 1030 kg, Mazda&#8217;s unladen figure, with nobody in it. An 80 kg driver moves roll from 2.5° to 2.7° per g, so the real weight has to go in first.</li>
+      <li>The logger reads a sloped road as body roll. Driving the circles both ways helps average that out.</li>
+      <li>The sim drives at a constant speed with no drive or brake force at the tires. Steady turns are a fair test. Drifting is not, until the tire curve is real.</li>
+      </ul>
+      </div><!--/box-->
+      <h3>What changed since the last sim post</h3>
+      <div class="text-box">
+      <ul>
+      <li>My car&#8217;s tires, front ride height and front camber are measured now, and so are the steering rack and tie rod ends.</li>
+      <li>The cut knuckles and front helper springs are in the model.</li>
+      <li>I fixed how load transfer splits between the suspension links and the springs. That moved my car&#8217;s roll by about 0.1° per g.</li>
+      <li>The page is quieter: four corner tiles in place of the big telemetry table, and one tabbed panel for the analysis.</li>
+      </ul>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/checking-the-sim-against-the-car/2.jpg" alt="The same car in October, with the old look." loading="lazy" decoding="async"><figcaption>The same car in October, with the old look.</figcaption></figure>
+    </main>
+  </div>
+</body>
+</html>

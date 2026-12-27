@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- An in-progress project: its goals, then every update and post about it. -->
+<html lang="en" data-theme="amazed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miata Simulator · Coen Hao</title>
+  <meta name="color-scheme" content="light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../css/tokens.css?v=4">
+  <link rel="stylesheet" href="../css/base.css?v=4">
+  <link rel="stylesheet" href="../css/amazed.css?v=4">
+</head>
+<body>
+  <div class="subpage">
+    <header>
+      <a class="back" href="../index.html#amazed" aria-label="Back to workshop"><span class="back__arrow" aria-hidden="true">&larr;</span>Back</a>
+      <h1 class="amazed__title">Miata Simulator</h1>
+      <p class="amazed__lede">My Miata in software: suspension geometry, handling, and how close it gets to the real car.</p>
+    </header>
+
+    <!-- Goals on the left, the project's updates and posts down the right,
+         photos along the bottom. -->
+    <main class="project">
+      <div class="prose project__goals">
+        <h2>Goals</h2>
+        <ul>
+          <li>Suspension geometry from measured parts</li>
+          <li>Correlation: log a real drive and compare it with the sim</li>
+          <li>Tire data from my own car in place of typical values</li>
+        </ul>
+        <p style="margin-top: var(--space-3)"><a href="https://refriderator.github.io/Double-Wishbone-Simulator/">Try it</a> &middot; <a href="https://github.com/refriderator/Double-Wishbone-Simulator">Code</a></p>
+        <p>The real car has its own page: <a href="nb-miata.html">NB Miata</a>.</p>
+      </div>
+
+      <div class="project__log">
+        <section aria-labelledby="updates">
+          <h2 class="shelf__title" id="updates">Updates</h2>
+          <div class="tiles tiles--stack">
+            <a class="tile" href="../updates/checking-the-sim-against-the-car.html">
+              <span class="tile__meta">Dec 27, 2026</span>
+              <h3 class="tile__name">Checking the sim against the car</h3>
+              <p class="tile__desc">What the sim predicts for my Miata, and the tasks to find out if it is right.</p>
+            </a>
+            <a class="tile" href="../updates/more-realism.html">
+              <span class="tile__meta">Oct 5, 2026</span>
+              <h3 class="tile__name">More Realism</h3>
+              <p class="tile__desc">Reworked how a car's geometry goes into the suspension simulator.</p>
+            </a>
+            <a class="tile" href="../updates/fixing-problems-you-created.html">
+              <span class="tile__meta">Oct 3, 2026</span>
+              <h3 class="tile__name">Fixing the problems you create (a study on mx-5 suspension)</h3>
+              <p class="tile__desc">Using my simulator to study NB Miata suspension choices.</p>
+            </a>
+            <a class="tile" href="../updates/double-wishbone-simulator.html">
+              <span class="tile__meta">Oct 3, 2026</span>
+              <h3 class="tile__name">Double Wishbone Simulator</h3>
+              <p class="tile__desc">A browser tool for checking suspension setup decisions.</p>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div class="project__photos">
+        <figure><img src="../assets/workshop/miata-simulator/1.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <figure><img src="../assets/workshop/miata-simulator/2.jpg" alt="" loading="lazy" decoding="async"></figure>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
