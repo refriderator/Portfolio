@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Edited with tools/editor. -->
+<html lang="en" data-theme="amazed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AE86 Progress: VAST and Haltech Wiring · Coen Hao</title>
+  <meta name="color-scheme" content="light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../css/tokens.css?v=4">
+  <link rel="stylesheet" href="../css/base.css?v=4">
+  <link rel="stylesheet" href="../css/amazed.css?v=4">
+</head>
+<body>
+  <div class="subpage">
+    <header>
+      <a class="back" href="../index.html#amazed" aria-label="Back to workshop"><span class="back__arrow" aria-hidden="true">&larr;</span>Back</a>
+      <h1 class="amazed__title">AE86 Progress: VAST and Haltech Wiring</h1>
+      <p class="subpage__meta">
+        <time datetime="2026-12-27">December 27, 2026</time>
+      </p>
+    </header>
+
+    <main class="prose">
+      <div class="text-box">
+      <p>Over the past few years we&#8217;ve been rebuilding the suspension and drivetrain of an AE86. We also rebuilt the engine and adapted Weber carbs. Today&#8217;s the first day the brakes, drivetrain and suspension are all in. The chassis is still stripped.</p>
+      <p>We&#8217;re tuning the Haltech on Alpha-N, so spark is based on throttle position and RPM. For that, it needs an engine position signal, a throttle position signal and 12 V.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/1.jpg" alt="Engine bay of a red AE86 with a blue-topped 4A-GE and four polished intake trumpets" loading="lazy" decoding="async"></figure>
+      <h3>Trigger and Home</h3>
+      <div class="text-box">
+      <p>The 4A-GE doesn&#8217;t have a crank sensor like the Miata. It has two reluctor pickups in the distributor, a four-tooth and a one-tooth. We used the four-tooth for trigger, which gives more resolution, and the one-tooth for home.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/2.jpg" alt="Toyota ignition diagram showing the coil, igniter pins I1 to I5, distributor pins J1 and J2, and plug C pins 2 and 13" loading="lazy" decoding="async"></figure>
+      <div class="text-box">
+      <ul>
+      <li><strong>I1:</strong> Not used</li>
+      <li><strong>I2:</strong> Fire signal from the Haltech&#8217;s Ignition 1</li>
+      <li><strong>I3:</strong> 12 V with the key on - C2</li>
+      <li><strong>I4:</strong> Stock tach - C13</li>
+      <li><strong>I5:</strong> Trigger. The igniter turns the four-tooth signal into a square wave, so the Haltech reads it as Hall effect.</li>
+      <li><strong>J1 and J2:</strong> Home. The one-tooth signal goes straight to the Haltech as a raw reluctor signal.</li>
+      <li><strong>Igniter case:</strong> Ground. The plug has no ground pin.</li>
+      </ul>
+      <p>The diagram is from <a href="https://jeff.supramania.com/corolla/tewd/ae86ewd_rev3.pdf">Toyota&#8217;s 1987 wiring manual</a>. Haltech&#8217;s Elite 1000 pinouts are on its <a href="https://support.haltech.com/portal/en/kb/articles/main-connector-26-pin-elite1000">26-pin</a> and <a href="https://support.haltech.com/portal/en/kb/articles/main-connector-34-pin-elite1000">34-pin</a> pages.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/3.jpg" alt="Notebook page with the igniter plug, plug C and distributor plug wired to the Haltech pins" loading="lazy" decoding="async"></figure>
+      <h3>Test Harness</h3>
+      <div class="text-box">
+      <p>We built a test harness, which is new, because when we did our EJ20G to EJ20K ECU swap it was more wires and signals. We had the wiring diagrams in our heads, drew it out a bit, wired it, and it started. There were about four wires we didn&#8217;t fully know, and we mostly just had to re-pin two things.</p>
+      <p>For the Toyota we&#8217;ve got a test harness with crimps on, and we haven&#8217;t cranked it yet. We&#8217;re still figuring out ECU power, so the Haltech&#8217;s power and grounds aren&#8217;t connected. The throttle position sensor is in, it just needs to be wired.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/4.jpg" alt="Haltech wires labelled with black tape, including IGN 1-4 and 12V IG INPUT" loading="lazy" decoding="async"></figure>
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/5.jpg" alt="Notebook checklist from December 27 with things to check before cranking and the Haltech settings" loading="lazy" decoding="async"></figure>
+      <h3>End of the Day</h3>
+      <div class="text-box">
+      <p>We put in the Chase Bays manual master cylinder, flushed the brake system and finished the bleed. Then we pulled the circuit opening relay so we can check it, and that was it.</p>
+      </div><!--/box-->
+      <h3>December 28: ECU Power and the Fuel Pump Relay</h3>
+      <div class="text-box">
+      <p>The stock ECU and the circuit opening relay both got their power through the C* plug, and ours is chopped. The plan is to feed the black/red wire at C* pin 7 and split it from there to the Haltech and the relay.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/6.jpg" alt="Toyota EFI diagram showing the EFI main relay, plugs 2E and A*, the circuit opening relay and the air flow meter" loading="lazy" decoding="async"></figure>
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/7.jpg" alt="Toyota EFI diagram showing the C* plug wires going to the stock ECU, with pin 7 feeding +B1 and +B" loading="lazy" decoding="async"></figure>
+      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/8.jpg" alt="Notebook page from December 28 listing what each C* pin connects to, with pin 7 highlighted" loading="lazy" decoding="async"></figure>
+      <div class="text-box">
+      <p>The relay runs the fuel pump, and the stock air flow meter used to keep it on. We don&#8217;t have one with the Webers, so the Haltech is going to switch the relay.</p>
+      <p>The Haltech power wiring and the relay wiring are both ready. All that&#8217;s left is to wire those up, plug in the Haltech and see if it gets a signal.</p>
+      </div><!--/box-->
+    </main>
+  </div>
+</body>
+</html>
