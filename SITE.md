@@ -32,6 +32,7 @@ Static site, no build step. Open `index.html` through any local server
 - **Project or update:** copy the template, fill it in, and point a card in
   the Amazed view at it.
 - **Picture on an in-progress card:** put an `<img>` inside `.feature__media`.
+- **Preview on a list card:** save a 312 × 234 px crop to `assets/workshop/previews/`, add `tile--pic` to the card's class and an `<img class="tile__pic">` as its last child. Skip it when the post only has charts or numbers.
 
 ## Loading
 

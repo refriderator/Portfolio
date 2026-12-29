@@ -212,6 +212,28 @@
   color: var(--text-muted);
 }
 
+/* A small preview on the right, for posts where a picture helps. Text keeps
+   its left edge, so rows with and without one still line up. */
+.tile--pic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: var(--space-3);
+}
+
+.tile--pic > * { grid-column: 1; }
+
+.tile--pic > .tile__pic {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
 a.tile:hover .tile__name,
 a.tile:focus-visible .tile__name {
   text-decoration: underline;
