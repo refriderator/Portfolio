@@ -35,6 +35,9 @@ Static site, no build step. Open `index.html` through any local server
   something else, swap the picture, the link, `.pin__what` (what it is) and, if wanted, `.pin__sub` (a line under the title).
   Take its card out of "Everything else", and put the old one back there (cars and planes first, software at the bottom).
 - **In progress:** one line on where it stands now; update it when that changes.
+- **Small photos in a post:** wrap a picture and its text in `<div class="beside">` (picture first; the words
+  run around it), or put two or three pictures in `<div class="photo-row">` with `style="--r: width/height"`
+  on each `<figure>` so they line up. Link each picture to its own file so it opens full size.
 - **Preview on a list card:** save a 312 × 234 px crop to `assets/workshop/previews/`, add `tile--pic` to the card's class and an `<img class="tile__pic">` as its last child. Skip it when the post only has charts or numbers.
 
 ## Loading

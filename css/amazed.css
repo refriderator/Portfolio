@@ -313,6 +313,36 @@ a.tile:focus-visible .tile__name {
   border-radius: var(--radius);
 }
 
+/* Small pictures; each opens the full photo.
+   .beside: one picture on the right with the words running around it.
+   .photo-row: two or three pictures at one height (--r is each picture's
+   width / height). */
+.beside { display: flow-root; margin-bottom: var(--space-4); }
+.beside .text-box { margin-bottom: 0; }
+
+.beside figure {
+  float: right;
+  width: 15rem;
+  margin: 0.4rem 0 var(--space-3) var(--space-4);
+}
+
+.photo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.photo-row figure { flex: var(--r, 1) 1 0; min-width: 0; margin: 0; }
+.photo-row img { width: 100%; }
+.beside figcaption, .photo-row figcaption { font-size: var(--step-0); line-height: 1.35; }
+
+@media (max-width: 40rem) {
+  .beside { display: flex; flex-direction: column-reverse; gap: var(--space-3); }
+  .beside figure { float: none; margin: 0; }
+  .photo-row { gap: var(--space-2); }
+}
+
 .table-box {
   margin: 0 0 var(--space-4);
   overflow-x: auto;

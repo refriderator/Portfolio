@@ -13,7 +13,7 @@
 
   <link rel="stylesheet" href="../css/tokens.css?v=4">
   <link rel="stylesheet" href="../css/base.css?v=4">
-  <link rel="stylesheet" href="../css/amazed.css?v=4">
+  <link rel="stylesheet" href="../css/amazed.css?v=12">
 </head>
 <body>
   <div class="subpage">
@@ -27,10 +27,12 @@
     </header>
 
     <main class="prose">
+      <div class="beside">
+      <figure><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/webers.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/webers.jpg" alt="Side-draft Weber carbs with polished intake trumpets on a blue-topped 4A-GE" width="1000" height="1000" loading="lazy" decoding="async"></a></figure>
       <div class="text-box">
       <p>Over the past few years we&#8217;ve been rebuilding the suspension and drivetrain of an AE86. We also rebuilt the engine and adapted Weber carbs. Today&#8217;s the first day the brakes, drivetrain and suspension are all in. The chassis is still stripped.</p>
       </div><!--/box-->
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/webers.jpg" alt="Side-draft Weber carbs with polished intake trumpets on a blue-topped 4A-GE" loading="lazy" decoding="async"></figure>
+      </div>
       <h3>What Is Toyota VAST?</h3>
       <div class="text-box">
       <p>VAST stands for Variable Advance Spark Timing. It&#8217;s the stock ignition on our 4A-GE: a distributor, an igniter, and a coil. The igniter reads the distributor and passes engine speed on to the ECU. The ECU works out the timing and tells the igniter when to fire the coil.</p>
@@ -43,7 +45,10 @@
       <div class="text-box">
       <p>The 4A-GE doesn&#8217;t have a crank sensor. It has two reluctor pickups in the distributor, a four-tooth and a one-tooth. We used the four-tooth for trigger, which gives more resolution, and the one-tooth for home.</p>
       </div><!--/box-->
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/2.jpg" alt="Toyota ignition diagram showing the coil, igniter pins I1 to I5, distributor pins J1 and J2, and plug C pins 2 and 13" loading="lazy" decoding="async"></figure>
+      <div class="photo-row">
+      <figure style="--r: 0.758"><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/2.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/2.jpg" alt="Toyota ignition diagram showing the coil, igniter pins I1 to I5, distributor pins J1 and J2, and plug C pins 2 and 13" width="988" height="1304" loading="lazy" decoding="async"></a></figure>
+      <figure style="--r: 0.782"><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/3.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/3.jpg" alt="Notebook page with the igniter plug, plug C and distributor plug wired to the Haltech pins" width="1000" height="1278" loading="lazy" decoding="async"></a></figure>
+      </div>
       <div class="text-box">
       <ul>
       <li><strong>I1:</strong> Not used</li>
@@ -56,14 +61,15 @@
       </ul>
       <p>The diagram is from <a href="https://jeff.supramania.com/corolla/tewd/ae86ewd_rev3.pdf">Toyota&#8217;s 1987 wiring manual</a>. Haltech&#8217;s Elite 1000 pinouts are on its <a href="https://support.haltech.com/portal/en/kb/articles/main-connector-26-pin-elite1000">26-pin</a> and <a href="https://support.haltech.com/portal/en/kb/articles/main-connector-34-pin-elite1000">34-pin</a> pages.</p>
       </div><!--/box-->
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/3.jpg" alt="Notebook page with the igniter plug, plug C and distributor plug wired to the Haltech pins" loading="lazy" decoding="async"></figure>
       <h3>Test Harness</h3>
       <div class="text-box">
       <p>We built a test harness, which is new, because when we did our EJ20G to EJ20K ECU swap it was more wires and signals. We drew the plugs and pins out in a notebook from the wiring diagrams, wired it, and it started.</p>
       <p>For the Toyota we&#8217;ve got a test harness with crimps on, and we haven&#8217;t cranked it yet. We&#8217;re still figuring out ECU power, so the Haltech&#8217;s power and grounds aren&#8217;t connected. The throttle position sensor is in, it just needs to be wired.</p>
       </div><!--/box-->
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/4.jpg" alt="Haltech wires labelled with black tape, including IGN 1-4 and 12V IG INPUT" loading="lazy" decoding="async"></figure>
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/5.jpg" alt="Notebook checklist from December 27 with things to check before cranking and the Haltech settings" loading="lazy" decoding="async"></figure>
+      <div class="photo-row">
+      <figure style="--r: 0.995"><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/4.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/4.jpg" alt="Haltech wires labelled with black tape, including IGN 1-4 and 12V IG INPUT" width="1000" height="1005" loading="lazy" decoding="async"></a></figure>
+      <figure style="--r: 0.783"><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/5.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/5.jpg" alt="Notebook checklist from December 27 with things to check before cranking and the Haltech settings" width="1000" height="1277" loading="lazy" decoding="async"></a></figure>
+      </div>
       <h3>End of the Day</h3>
       <div class="text-box">
       <p>We put in the Chase Bays manual master cylinder, flushed the brake system and finished the bleed. Then we pulled the circuit opening relay so we can check it, and that was it.</p>
@@ -72,13 +78,17 @@
       <div class="text-box">
       <p>The stock ECU and the circuit opening relay both got their power through the C* plug, and ours is chopped. The plan is to feed the black/red wire at C* pin 7 and split it from there to the Haltech and the relay.</p>
       </div><!--/box-->
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/6.jpg" alt="Toyota EFI diagram showing the EFI main relay, plugs 2E and A*, the circuit opening relay and the air flow meter" loading="lazy" decoding="async"></figure>
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/7.jpg" alt="Toyota EFI diagram showing the C* plug wires going to the stock ECU, with pin 7 feeding +B1 and +B" loading="lazy" decoding="async"></figure>
-      <figure><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/8.jpg" alt="Notebook page from December 28 listing what each C* pin connects to, with pin 7 highlighted" loading="lazy" decoding="async"></figure>
+      <div class="photo-row">
+      <figure style="--r: 0.956"><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/6.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/6.jpg" alt="Toyota EFI diagram showing the EFI main relay, plugs 2E and A*, the circuit opening relay and the air flow meter" width="1000" height="1046" loading="lazy" decoding="async"></a></figure>
+      <figure style="--r: 1.792"><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/7.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/7.jpg" alt="Toyota EFI diagram showing the C* plug wires going to the stock ECU, with pin 7 feeding +B1 and +B" width="1000" height="558" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="beside">
+      <figure><a href="../assets/workshop/ae86-progress-vast-and-haltech-wiring/8.jpg"><img src="../assets/workshop/ae86-progress-vast-and-haltech-wiring/8.jpg" alt="Notebook page from December 28 listing what each C* pin connects to, with pin 7 highlighted" width="1000" height="1081" loading="lazy" decoding="async"></a></figure>
       <div class="text-box">
       <p>The relay runs the fuel pump which the old MAF loop used to be the check for. We don&#8217;t have one with the Webers, so the Haltech is going to switch the relay.</p>
       <p>That check is there for safety. If the engine stops, the pump has to stop too. The Haltech uses RPM as the check instead. Pin 4 on the relay goes to the Haltech&#8217;s fuel pump trigger (34-pin, pin 24).</p>
       </div><!--/box-->
+      </div>
     </main>
   </div>
 </body>
