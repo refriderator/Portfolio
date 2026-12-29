@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- Edited with tools/editor. -->
+<html lang="en" data-theme="amazed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running an EJ20K ECU on a GC8’s EJ20G harness · Coen Hao</title>
+  <meta name="color-scheme" content="light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400..600&display=swap">
+
+  <link rel="stylesheet" href="../css/tokens.css?v=4">
+  <link rel="stylesheet" href="../css/base.css?v=4">
+  <link rel="stylesheet" href="../css/amazed.css?v=7">
+</head>
+<body>
+  <div class="subpage">
+    <header>
+      <a class="back" href="../index.html#amazed" aria-label="Back to workshop"><span class="back__arrow" aria-hidden="true">&larr;</span>Back</a>
+      <h1 class="amazed__title">Running an EJ20K ECU on a GC8’s EJ20G harness</h1>
+      <p class="subpage__meta">
+        <time datetime="2024-07-30">July 30, 2024</time> &middot;
+        <a href="../projects/wiring-and-testing.html">Wiring and Testing</a>
+      </p>
+    </header>
+
+    <main class="prose">
+      <div class="text-box">
+      <p>We put an EJ20K into a GC8 that still had its EJ20G body harness, along with the EJ20K’s engine harness, ECU, coil pack and igniter. The EJ20K parts are from 1996, and our notes are dated July 30, 2024. Once it was wired, it started.</p>
+      <p>The EJ20K ECU has three plugs where the EJ20G has four, so nothing plugs straight in. Most wires just move to a new pin. Four things need more than that: the throttle sensor, the spark outputs, the air flow meter, and the plug between the engine and body harnesses.</p>
+      </div><!--/box-->
+      <h3>EJ20G vs EJ20K</h3>
+      <div class="table-box">
+      <table><thead><tr><th></th><th>EJ20G</th><th>EJ20K</th></tr></thead><tbody><tr><td>Used in</td><td>WRX/STI <a href="https://iwireusa.com/blogs/iwire-university/buying-a-jdm-engine-here-are-the-differences-between-the-ej20g-ej20k-and-ej205">Version 1 and 2</a>, 1992 to 1996</td><td>Version 3 and 4, 1997 to 1998 (our notes say 1996)</td></tr><tr><td>Coils</td><td>One on each spark plug</td><td>One coil pack on the intake manifold</td></tr><tr><td>Spark outputs from the ECU</td><td>4</td><td>2, each firing a pair of cylinders</td></tr><tr><td>ECU plugs</td><td>4 (76 pins)</td><td>3 (64 pins)</td></tr><tr><td>Throttle signal, closed</td><td>4.7 V</td><td>0.5 V</td></tr><tr><td>Throttle signal, fully open</td><td>0.9 V</td><td>4.3 V</td></tr><tr><td>Air flow meter plug</td><td>5-pin</td><td>3-pin</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>The crank and cam triggers are the same on both: <a href="https://support.haltech.com/portal/en/kb/articles/ej20-engine">6 teeth on the crank and 7 on the cam</a>, with magnetic sensors. That’s what lets one ECU make sense of the other engine.</p>
+      </div><!--/box-->
+      <h3>The Plug Problem</h3>
+      <div class="text-box">
+      <p>Every wire from the 12-pin plug has to find a home in another plug, and the sensors all end up together in B136.</p>
+      </div><!--/box-->
+      <figure><svg viewBox="0 0 760 440" role="img" aria-label="Four EJ20G plugs become three, and the 12-pin disappears" font-family="var(--font-read)" font-size="14" style="display:block;width:100%;height:auto"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker><marker id="pm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f5d9b"/></marker></defs><text x="24" y="32" fill="var(--text)" font-size="17" font-weight="600">Four EJ20G plugs become three, and the 12-pin disappears</text><text x="24" y="64" fill="var(--text-muted)">EJ20G harness</text><text x="436" y="64" fill="var(--text-muted)">EJ20K ECU</text><path d="M324 112H434" fill="none" stroke="var(--text-muted)" stroke-width="1.25" marker-end="url(#pa)"/><path d="M324 126C380 126 380 216 434 216" fill="none" stroke="var(--text-muted)" stroke-width="1.25" marker-end="url(#pa)"/><path d="M324 194C380 194 380 234 434 234" fill="none" stroke="var(--text-muted)" stroke-width="1.25" marker-end="url(#pa)"/><path d="M324 210C380 210 380 340 434 340" fill="none" stroke="var(--text-muted)" stroke-width="1.25" marker-end="url(#pa)"/><path d="M324 376H434" fill="none" stroke="var(--text-muted)" stroke-width="1.25" marker-end="url(#pa)"/><path d="M324 280C380 280 380 254 434 254" fill="none" stroke="#2f5d9b" stroke-width="2" marker-end="url(#pm)"/><path d="M324 296C380 296 380 358 434 358" fill="none" stroke="#2f5d9b" stroke-width="2" marker-end="url(#pm)"/><rect x="24" y="76" width="300" height="72" rx="4" fill="none" fill-opacity="1" stroke="var(--text-muted)" stroke-width="1.25"/><text x="36" y="99" fill="var(--text)" font-size="15" font-weight="600">B44, 26 pins</text><text x="36" y="119" fill="var(--text)">Injectors, spark, idle valve,</text><text x="36" y="137" fill="var(--text)">fuel pump, fans, grounds</text><rect x="24" y="164" width="300" height="72" rx="4" fill="none" fill-opacity="1" stroke="var(--text-muted)" stroke-width="1.25"/><text x="36" y="187" fill="var(--text)" font-size="15" font-weight="600">B96, 16 pins</text><text x="36" y="207" fill="var(--text)">Cam, knock, starter,</text><text x="36" y="225" fill="var(--text)">A/C, tach</text><rect x="24" y="252" width="300" height="72" rx="4" fill="#2f5d9b" fill-opacity="0.1" stroke="#2f5d9b" stroke-width="2"/><text x="36" y="275" fill="var(--text)" font-size="15" font-weight="600">B95, 12 pins</text><text x="36" y="295" fill="var(--text)">Crank, throttle, key-on 12 V,</text><text x="36" y="313" fill="var(--text)">speed, neutral</text><rect x="24" y="340" width="300" height="72" rx="4" fill="none" fill-opacity="1" stroke="var(--text-muted)" stroke-width="1.25"/><text x="36" y="363" fill="var(--text)" font-size="15" font-weight="600">B43, 22 pins</text><text x="36" y="383" fill="var(--text)">Air flow, coolant, oxygen,</text><text x="36" y="401" fill="var(--text)">boost, main 12 V, grounds</text><rect x="436" y="76" width="300" height="88" rx="4" fill="none" fill-opacity="1" stroke="var(--text-muted)" stroke-width="1.25"/><text x="448" y="105" fill="var(--text)" font-size="15" font-weight="600">B137, 26 pins</text><text x="448" y="127" fill="var(--text)">Injectors, spark, idle valve,</text><text x="448" y="145" fill="var(--text)">fuel pump, grounds</text><rect x="436" y="200" width="300" height="88" rx="4" fill="none" fill-opacity="1" stroke="var(--text-muted)" stroke-width="1.25"/><text x="448" y="229" fill="var(--text)" font-size="15" font-weight="600">B135, 16 pins</text><text x="448" y="251" fill="var(--text)">Starter, A/C, tach, fans,</text><text x="448" y="269" fill="var(--text)">speed, neutral</text><rect x="436" y="324" width="300" height="88" rx="4" fill="none" fill-opacity="1" stroke="var(--text-muted)" stroke-width="1.25"/><text x="448" y="353" fill="var(--text)" font-size="15" font-weight="600">B136, 22 pins</text><text x="448" y="375" fill="var(--text)">All the engine sensors, main</text><text x="448" y="393" fill="var(--text)">and key-on 12 V, grounds</text></svg><figcaption>Where each plug’s wires go. A few single wires cross over and are only in the tables.</figcaption></figure>
+      <div class="text-box">
+      <p>The 26-pin plug has the same pin count on both sides, but not the same layout. The injectors, the fuel pump relay and the check engine light all sit on different pins.</p>
+      </div><!--/box-->
+      <h3>The Wiring</h3>
+      <div class="text-box">
+      <p>B95-4 means plug B95, pin 4. The EJ20G pins are from <a href="https://jdmfsm.info/Auto/Japan/Subaru/--General--/Articles/ECU%20Pinouts%20and%20Wiring%20%28Suberdave%29/EJ20G/94_wrx_ecu.pdf">Subaru’s 1994 WRX table</a> and the EJ20K pins are from <a href="https://www.xcceleration.com/pinouts/Subaru%20pinouts/1997%20ej20k%20jdm%20ecu%20wiring%20ver3-4.pdf">the 1997 turbo table</a>. Wire colours are from <a href="https://jdmfsm.info/Auto/Japan/Subaru/Impreza/GC%20GF%20Impreza%20%281993-2001%29/1994%20Impreza%20GC%20GF%20EJ20G%20Engine%20Control%20Wiring%20Diagrams%20JDM%20EN%20%28Suberdave%29.pdf">the 1994 Japanese wiring book</a>, so check them against the car.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Sensors</h4>
+      <div class="table-box">
+      <table><thead><tr><th>Signal</th><th>Wire</th><th>EJ20G</th><th>EJ20K</th></tr></thead><tbody><tr><td>Crank +</td><td>White</td><td>B95-4</td><td>B136-10</td></tr><tr><td>Crank −</td><td>Black</td><td>B95-5</td><td>B136-9</td></tr><tr><td>Cam +</td><td>Black</td><td>B96-1</td><td>B136-8</td></tr><tr><td>Cam −</td><td>White (green on ours)</td><td>B96-2</td><td>B136-9</td></tr><tr><td>Air flow signal</td><td>White</td><td>B43-9</td><td>B136-6</td></tr><tr><td>Air flow ground</td><td>Black</td><td>B43-10</td><td>B136-7</td></tr><tr><td>Air flow 12 V</td><td>Red</td><td>B43-8</td><td>No pin, see below</td></tr><tr><td>Throttle signal</td><td>Light green</td><td>B95-2</td><td>B136-16</td></tr><tr><td>Throttle 5 V</td><td>Red</td><td>B95-3</td><td>B136-14, see below</td></tr><tr><td>Throttle ground</td><td>Black</td><td>B95-1</td><td>B136-13, see below</td></tr><tr><td>Idle switch</td><td>Brown</td><td>B96-6</td><td>No pin</td></tr><tr><td>Coolant temperature</td><td>Black/yellow</td><td>B43-7</td><td>B136-3</td></tr><tr><td>Oxygen sensor</td><td>White</td><td>B43-6</td><td>B136-5</td></tr><tr><td>Knock sensor</td><td>White</td><td>B96-5</td><td>B136-4</td></tr><tr><td>Boost signal</td><td>Yellow/black</td><td>B43-4</td><td>B136-17</td></tr><tr><td>Boost 5 V</td><td>Yellow/green</td><td>B43-3</td><td>B136-14</td></tr><tr><td>Sensor ground</td><td>Red/green</td><td>B43-21</td><td>B136-13</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>The shields for the crank, cam, knock, oxygen and air flow wires all go to B136-13.</p>
+      <p>Our notebook does the same. The sensor grounds and shields are joined into B136-13, and crank − and cam − are joined into B136-9.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Injectors</h4>
+      <div class="table-box">
+      <table><thead><tr><th>Injector</th><th>Wire</th><th>EJ20G</th><th>EJ20K</th></tr></thead><tbody><tr><td>#1</td><td>Brown</td><td>B44-13</td><td>B137-26</td></tr><tr><td>#2</td><td>Light green</td><td>B44-12</td><td>B137-13</td></tr><tr><td>#3</td><td>Blue/red</td><td>B44-11</td><td>B137-12</td></tr><tr><td>#4</td><td>Blue/black</td><td>B44-26</td><td>B137-11</td></tr></tbody></table>
+      </div><!--/box-->
+      <h4 class="subhead">Power and Grounds</h4>
+      <div class="table-box">
+      <table><thead><tr><th>Signal</th><th>Wire</th><th>EJ20G</th><th>EJ20K</th></tr></thead><tbody><tr><td>Main power from the relay</td><td>Yellow/blue</td><td>B43-2 and B43-13</td><td>B136-1 and B136-2</td></tr><tr><td>Key-on 12 V</td><td>Yellow</td><td>B95-12</td><td>B136-11</td></tr><tr><td>Always-on 12 V</td><td>Yellow</td><td>B43-15</td><td>B137-15</td></tr><tr><td>Main relay control</td><td>Light green</td><td>B44-5</td><td>B136-22</td></tr><tr><td>Power ground</td><td>Black/white</td><td>B44-14</td><td>B137-14</td></tr><tr><td>Ignition ground</td><td>Black</td><td>B44-15</td><td>B137-24</td></tr><tr><td>Injector ground</td><td>Black/yellow</td><td>B44-24 and B44-25</td><td>B137-25</td></tr><tr><td>Control ground</td><td>Black/red</td><td>B43-11 and B43-22</td><td>B136-12</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>The two sources disagree on B43-15. Subaru’s table shows 12 V there with the key off, but the Japanese book labels it as a key-switched wire. Measure it with the key off before using it.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Relays, Dash and Switches</h4>
+      <div class="table-box">
+      <table><thead><tr><th>Signal</th><th>Wire</th><th>EJ20G</th><th>EJ20K</th></tr></thead><tbody><tr><td>Idle valve, open</td><td>Black</td><td>B44-2</td><td>B137-2</td></tr><tr><td>Idle valve, close</td><td>White</td><td>B44-1</td><td>B137-1</td></tr><tr><td>Wastegate solenoid</td><td>Black/white</td><td>B44-3</td><td>B137-3</td></tr><tr><td>Pressure exchange solenoid</td><td>Green/yellow</td><td>B44-20</td><td>B137-6</td></tr><tr><td>Fuel pump relay</td><td>Light green/black</td><td>B44-23</td><td>B137-7</td></tr><tr><td>Check engine light</td><td>Red/white</td><td>B44-19</td><td>B137-8</td></tr><tr><td>Tach</td><td>Blue/green</td><td>B96-16</td><td>B135-14</td></tr><tr><td>Speed sensor</td><td>Green/black</td><td>B95-11</td><td>B135-3</td></tr><tr><td>Neutral switch</td><td>Light green/yellow</td><td>B95-10</td><td>B135-9</td></tr><tr><td>Starter signal</td><td>Blue/red</td><td>B96-10</td><td>B135-2</td></tr><tr><td>Power steering switch</td><td>Pink</td><td>B44-16</td><td>B135-1</td></tr><tr><td>Radiator fan 1</td><td>Red/blue</td><td>B44-17</td><td>B135-8</td></tr><tr><td>Radiator fan 2</td><td>Green/red</td><td>B44-4</td><td>B135-16</td></tr><tr><td>A/C switch</td><td>Blue/yellow</td><td>B96-9</td><td>B135-10</td></tr><tr><td>A/C relay</td><td>Blue</td><td>B44-22</td><td>B137-21</td></tr><tr><td>Test mode plug</td><td>Orange</td><td>B96-13</td><td>B136-21</td></tr><tr><td>Read memory plug</td><td>Red/black</td><td>B96-12</td><td>B136-20</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>We didn’t use the wires for the power steering switch, the throttle idle switch or the throttle pedal switch.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Our Notebook’s Pin Numbers</h4>
+      <div class="text-box">
+      <p>Our notes use the Japanese names for the EJ20K plugs. B113 is the 22-pin B136, and B115 is the 26-pin B137.</p>
+      </div><!--/box-->
+      <div class="table-box">
+      <table><thead><tr><th>In our notes</th><th>On this page</th><th>What it is</th></tr></thead><tbody><tr><td>B113 pin 34</td><td>B136-9</td><td>Crank − and cam −</td></tr><tr><td>B113 pin 36</td><td>B136-7</td><td>Air flow ground</td></tr><tr><td>B113 pin 37</td><td>B136-6</td><td>Air flow signal</td></tr><tr><td>B113 pin 48</td><td>B136-14</td><td>5 V for the sensors</td></tr><tr><td>B113 pin 113</td><td>B136-2</td><td>Main 12 V</td></tr><tr><td>B113 pin 115</td><td>B136-13</td><td>Sensor grounds and shields</td></tr><tr><td>B115 pin 1</td><td>B137-10</td><td>Spark, cylinders 1 and 2</td></tr><tr><td>B115 pin 2</td><td>B137-9</td><td>Spark, cylinders 3 and 4</td></tr><tr><td>B115 pin 105</td><td>B137-25</td><td>Injector ground</td></tr><tr><td>B115 pin 106</td><td>B137-24</td><td>Ignition ground</td></tr></tbody></table>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ej20k-ecu-on-a-gc8-ej20g-harness/1.jpg" alt="Handwritten list of EJ20G wires with the EJ20K plug and pin each one goes to, with corrections in red" loading="lazy" decoding="async"><figcaption>Our list of the wires that needed more than a pin move. The air flow meter correction is at the bottom.</figcaption></figure>
+      <h3>What Didn’t Move Cleanly</h3>
+      <h4 class="subhead">The Throttle Reads Backwards</h4>
+      <div class="text-box">
+      <p>The EJ20G sensor starts high and drops as you open the throttle. The EJ20K ECU expects the opposite. Wire it straight across and a closed throttle looks wide open.</p>
+      </div><!--/box-->
+      <div class="table-box">
+      <table><thead><tr><th></th><th>EJ20G sends</th><th>EJ20K expects</th></tr></thead><tbody><tr><td>Closed</td><td>4.7 V</td><td>0.5 V ± 0.3</td></tr><tr><td>Fully open</td><td>0.9 V</td><td>4.3 V ± 0.3</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>We just used the EJ20K throttle sensor.</p>
+      </div><!--/box-->
+      <div class="table-box">
+      <table><thead><tr><th>Signal</th><th>Wire at the sensor</th><th>Sensor pin</th><th>12-pin engine plug</th></tr></thead><tbody><tr><td>5 V</td><td>Red</td><td>1</td><td>3</td></tr><tr><td>Signal</td><td>White</td><td>2</td><td>4</td></tr><tr><td>Ground</td><td>Green/black</td><td>3</td><td>2</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>If you keep the EJ20G sensor, swapping its 5 V and ground wires should do the same job. On paper, 4.7 V becomes 0.3 V and 0.9 V becomes 4.1 V, both inside the EJ20K range.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Four Spark Outputs Become Two</h4>
+      <div class="text-box">
+      <p>The EJ20G ECU fires each coil by itself. The EJ20K ECU fires cylinders 1 and 2 together from B137-10, and 3 and 4 together from B137-9.</p>
+      <p>We used the EJ20K coil pack and its two-channel igniter, and spliced the igniter plug into the EJ20G harness.</p>
+      </div><!--/box-->
+      <div class="table-box">
+      <table><thead><tr><th>Our igniter pin</th><th>EJ20G harness wire</th><th>Goes to</th></tr></thead><tbody><tr><td>1</td><td>Red/green</td><td>Coil pack pin 3</td></tr><tr><td>2</td><td>Blue</td><td>Coil pack pin 1</td></tr><tr><td>4</td><td>Black</td><td>Ignition ground, B137-24</td></tr><tr><td>5</td><td>Black/red</td><td>B137-9, cylinders 3 and 4</td></tr><tr><td>6</td><td>Green/white</td><td>B137-10, cylinders 1 and 2</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>That reuses two of the four old spark wires and two of the four old coil wires. The other four are taped off: red, yellow/blue, white/red and blue/green.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ej20k-ecu-on-a-gc8-ej20g-harness/2.jpg" alt="Hand drawing of the 6-pin igniter plug B40 with five wires spliced to the harness and four wires taped off" loading="lazy" decoding="async"><figcaption>The igniter splice, with the four taped-off wires on the right.</figcaption></figure>
+      <div class="text-box">
+      <p>Our drawing numbers the igniter from the opposite end to <a href="https://jdmfsm.info/Auto/Japan/Subaru/--General--/Articles/ECU%20Pinouts%20and%20Wiring%20%28Suberdave%29/EJ20K/Translated%20wiring%202.jpg">Subaru’s diagram</a>. Our pin 6 is Subaru’s pin 1.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Air Flow Meter Power</h4>
+      <div class="text-box">
+      <p>The EJ20G ECU powers its air flow meter from B43-8. The EJ20K ECU has no pin for that. On the EJ20K car, the meter <a href="https://jdmfsm.info/Auto/Japan/Subaru/--General--/Articles/ECU%20Pinouts%20and%20Wiring%20%28Suberdave%29/EJ20K/Translated%20wiring%204.jpg">gets 12 V from the main relay</a>.</p>
+      <p>Our first plan had this wrong. It put the red wire on B136-14 with the boost sensor’s power, and that pin is only 5 V. A later note moves it to B136-2, where the main relay’s 12 V comes in.</p>
+      <p>The meter also has to match the ECU, because the ECU’s fuel map is built around one meter’s readings. The same goes for injector size.</p>
+      </div><!--/box-->
+      <h4 class="subhead">A Round Plug Into a Square One</h4>
+      <div class="text-box">
+      <p>The crank, cam and knock sensors pass through one plug between the engine and the body. On the EJ20K engine harness it’s a round 8-pin. On the EJ20G body harness it’s a square 12-pin. We moved the EJ20K wires into a square plug.</p>
+      </div><!--/box-->
+      <div class="table-box">
+      <table><thead><tr><th>Signal</th><th>Round plug (E1)</th><th>Square plug (B93)</th></tr></thead><tbody><tr><td>Crank +</td><td>2</td><td>2</td></tr><tr><td>Crank −</td><td>5</td><td>6</td></tr><tr><td>Crank shield</td><td>6</td><td>10</td></tr><tr><td>Cam +</td><td>1</td><td>3</td></tr><tr><td>Cam −</td><td>4</td><td>7</td></tr><tr><td>Cam shield</td><td>3</td><td>11</td></tr><tr><td>Knock signal</td><td>8</td><td>8</td></tr><tr><td>Knock shield</td><td>7</td><td>12</td></tr></tbody></table>
+      </div><!--/box-->
+      <div class="text-box">
+      <p>Pins 1, 4, 5 and 9 on the square plug stay empty.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/ej20k-ecu-on-a-gc8-ej20g-harness/3.jpg" alt="Handwritten list moving pins from round plug E1 to square plug B93, with both plugs drawn below" loading="lazy" decoding="async"><figcaption>The pin moves, all ticked off, with both plugs drawn underneath.</figcaption></figure>
+      <h3>What Tripped Us Up</h3>
+      <div class="text-box">
+      <p>These are the corrections and question marks in our notebook. We don’t remember which ones, if any, caused trouble on the car.</p>
+      <ul>
+      <li><strong>A 12 V sensor on a 5 V pin.</strong> This is the air flow meter mix-up above.</li>
+      <li><strong>A shield that looked like a solenoid wire.</strong> We had one wire down as the pressure exchange solenoid. It was the air flow meter’s shield. We put it with the meter’s ground first, then moved it to B136-13 with the other shields.</li>
+      <li><strong>The mystery 6-pin plug.</strong> Our list of EJ20K plugs has B40 down as “switch?”. It’s the igniter.</li>
+      <li><strong>One plug, several names.</strong> Subaru’s English and Japanese books name the plugs differently, and we used both. The round engine plug is E1 on one page and E20 on another. B115 is the 26-pin ECU plug in the EJ20K book, but the 12-pin one in the EJ20G book.</li>
+      <li><strong>Tracing the big engine plugs.</strong> We followed B3 and B4 back to the ECU one pin at a time. Some squares on that page are still question marks.</li>
+      </ul>
+      </div><!--/box-->
+      <h3>Easy to Get Wrong</h3>
+      <div class="text-box">
+      <p>These come from comparing the pin tables. They aren’t a record of what happened to us.</p>
+      <ul>
+      <li><strong>Injectors shift by one.</strong> #1 moves from pin 13 to pin 26, and the other three each move over. Leave the #1 wire in pin 13 and the ECU runs it as #2.</li>
+      <li><strong>Two sets of pin numbers.</strong> The Japanese wiring book numbers the same plugs differently. Crank + is B95-4 in Subaru’s English table and B115-35 in the Japanese one.</li>
+      <li><strong>Immobiliser ECUs are different.</strong> The pins here are for an ECU without one. With one, crank and cam swap places on B136-8 and B136-10, and the fuel pump relay moves from B137-7 to B137-17.</li>
+      <li><strong>Crank and cam share a ground.</strong> They have separate negative wires on the EJ20G. Both go to B136-9 on the EJ20K.</li>
+      <li><strong>Cam wire colours vary.</strong> Subaru’s 1994 diagrams show cam − as white, and ours was green. Go by the pin number, not the colour.</li>
+      </ul>
+      </div><!--/box-->
+      <h3>Sources</h3>
+      <div class="text-box">
+      <ul>
+      <li><a href="https://jdmfsm.info/Auto/Japan/Subaru/--General--/Articles/ECU%20Pinouts%20and%20Wiring%20%28Suberdave%29/EJ20G/94_wrx_ecu.pdf">Subaru 1994 WRX ECU table (EJ20G)</a></li>
+      <li><a href="https://jdmfsm.info/Auto/Japan/Subaru/Impreza/GC%20GF%20Impreza%20%281993-2001%29/1994%20Impreza%20GC%20GF%20EJ20G%20Engine%20Control%20Wiring%20Diagrams%20JDM%20EN%20%28Suberdave%29.pdf">Subaru 1994 Japanese wiring book, EJ20G pages</a></li>
+      <li><a href="https://www.xcceleration.com/pinouts/Subaru%20pinouts/1997%20ej20k%20jdm%20ecu%20wiring%20ver3-4.pdf">Subaru 1997 turbo ECU table and wiring diagram (EJ20K)</a></li>
+      <li><a href="https://jdmfsm.info/Auto/Japan/Subaru/--General--/Articles/ECU%20Pinouts%20and%20Wiring%20%28Suberdave%29/EJ20K/Ver%203-4%20ECU%20pinout.pdf">STI Version 3 ECU pinout, used to cross-check</a></li>
+      <li><a href="https://jdmfsm.info/Auto/Japan/Subaru/--General--/Articles/ECU%20Pinouts%20and%20Wiring%20%28Suberdave%29/EJ20K/Translated%20wiring%202.jpg">Subaru Japanese EJ20K wiring, translated: igniter and coil page</a></li>
+      <li><a href="https://jdmfsm.info/Auto/Japan/Subaru/--General--/Articles/ECU%20Pinouts%20and%20Wiring%20%28Suberdave%29/EJ20K/Translated%20wiring%204.jpg">Subaru Japanese EJ20K wiring, translated: sensor page</a></li>
+      <li><a href="https://support.haltech.com/portal/en/kb/articles/ej20-engine">Haltech: EJ20 engine</a></li>
+      <li><a href="https://iwireusa.com/blogs/iwire-university/buying-a-jdm-engine-here-are-the-differences-between-the-ej20g-ej20k-and-ej205">iWire: EJ20G, EJ20K and EJ205 differences</a></li>
+      </ul>
+      </div><!--/box-->
+    </main>
+  </div>
+</body>
+</html>

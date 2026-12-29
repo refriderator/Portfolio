@@ -123,6 +123,10 @@
   gap: var(--space-5) var(--space-4);
 }
 
+/* Four cards: one row on wide screens, two by two in between. */
+@media (min-width: 40rem) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 60rem) { .features { grid-template-columns: repeat(4, 1fr); } }
+
 .feature {
   display: block;
   color: inherit;
@@ -260,6 +264,8 @@ a.tile:focus-visible .tile__name {
   font-weight: 500;
   line-height: 1.2;
 }
+
+.prose .subhead { margin: var(--space-4) 0 var(--space-2); font-size: var(--step-2); }
 
 .text-box { margin: 0 0 var(--space-4); }
 .text-box p { margin: 0 0 0.8em; }
