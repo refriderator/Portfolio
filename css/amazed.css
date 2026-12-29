@@ -31,6 +31,7 @@
 .subpage__meta { font-size: var(--step-1); font-style: italic; }
 .subpage__meta a { color: inherit; text-underline-offset: 0.18em; }
 .subpage__meta a:hover { color: var(--text); }
+.amazed__lede a { color: var(--text); text-decoration-thickness: var(--hairline); text-underline-offset: 0.18em; }
 
 
 /* Links dropdown, top right. */
