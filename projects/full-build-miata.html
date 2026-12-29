@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Full Build: Miata · Coen Hao</title>
+  <title>Full Build: Turbo Miata · Coen Hao</title>
   <meta name="color-scheme" content="light">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,13 @@
 
   <link rel="stylesheet" href="../css/tokens.css?v=4">
   <link rel="stylesheet" href="../css/base.css?v=4">
-  <link rel="stylesheet" href="../css/amazed.css?v=4">
+  <link rel="stylesheet" href="../css/amazed.css?v=7">
 </head>
 <body>
   <div class="subpage">
     <header>
       <a class="back" href="../index.html#amazed" aria-label="Back to workshop"><span class="back__arrow" aria-hidden="true">&larr;</span>Back</a>
-      <h1 class="amazed__title">Full Build: Miata</h1>
+      <h1 class="amazed__title">Full Build: Turbo Miata</h1>
       <p class="subpage__meta">
         <time datetime="2026-08-12">August 12, 2026</time> &middot;
         <a href="../projects/nb-miata.html">NB Miata</a>
@@ -28,65 +28,131 @@
 
     <main class="prose">
       <div class="text-box">
-      <p>Competition Drift Car, turbo (provisions), EFI, suspension engineering, and data logging</p>
+      <p>This is a competition drift car: a 2003 Miata SE with the turbo parts from a rusty 2005 Mazdaspeed Miata (MSM). We put it together over winter break, starting January 2, 2023.</p>
+      <p>Getting it to run right took until the summer, while we were also learning to tune a GC8.</p>
       </div><!--/box-->
-      <h2>Turbo Miata: OEM+ VVT Turbo</h2>
+      <figure><img src="../assets/workshop/nb-miata/2.jpg" alt="Dark blue NB Miata drifting past a crowd with smoke coming off the rear tires" loading="lazy" decoding="async"></figure>
+      <h3>Parts</h3>
       <div class="text-box">
-      <p>The rusty Miata was a 2003 Mazdaspeed Miata. Parts that were used:</p>
+      <p><strong>From the MSM</strong></p>
       <ul>
       <li>Turbo hot side</li>
       <li>Oil pan</li>
       <li>Intake and charge piping</li>
       </ul>
-      <p>Sourced Parts (Necessary):</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/full-build-miata/10.jpg" alt="Turbo on its exhaust manifold, a downpipe and a braided line laid out on cardboard" loading="lazy" decoding="async"><figcaption>The turbo (including coolant hardline), manifold, and downpipe.</figcaption></figure>
+      <div class="text-box">
+      <p><strong>Bought, necessary</strong></p>
       <ul>
-      <li>Larger Fuel Pump (DeatschWerks 300; 340lph)</li>
-      <li>Larger Fuel Injectors (700cc; justified below)</li>
-      <li>Oil and Coolant feed and return lines + fittings (Off oil pressure sensor and water pump)</li>
+      <li>Larger fuel pump (DeatschWerks 300, 340 lph)</li>
+      <li>Larger fuel injectors (700 cc)</li>
+      <li>Oil and coolant feed and return lines, with fittings</li>
       <li>Boost control solenoid</li>
-      <li>Wideband 02 Sensor (Gauge if not connected to ECU)</li>
-      <li>ECU and Harness</li>
+      <li>Wideband O2 sensor (with a gauge if it’s not connected to the ECU)</li>
+      <li>ECU and harness</li>
       </ul>
-      <p>Sourced (Unecessary):</p>
+      <p><strong>Bought, unnecessary</strong></p>
       <ul>
-      <li>Downpipe to NB2 exhaust adapter (only for aftermarket non Mazdaspeed Exhausts)</li>
-      <li>Larger Intercooler (Flyin&#8217; Miata)</li>
+      <li>Downpipe to NB2 exhaust adapter (only for aftermarket, non-Mazdaspeed exhausts)</li>
+      <li>Larger intercooler (Flyin’ Miata)</li>
       </ul>
-      <p>The Mazdaspeed engine is based on the NB1 which had a 9.5:1 compression ratio and lacked VVT. The oil pan (with provisions for oil return) bolted to the NB2&#8217;s 10:1 VVT block. Oil feed was T&#8217;d off the oil pressure sensor with AN &#8211; NTP fittings and a threaded line. Coolant from the water pump in the front of the engine.</p>
-      <p>Tuning was done on a Haltech. The software is ridiculously intuitive and has both closed and open loop AFR tuning. The process of tuning is not very hard. It took the most time just to wire everything right and make sure all the pins were reading. Then idle tuning and PID, determining if bad idle was mechanical, electrical, or software. Part of this diagnosis involved finding out one ECU had to be sent back for a bad spark signal. Eventually, both cars made it on a 1500 mile road trip the day after completion.</p>
-      <p>Misc Parts: The fuel system is overkill. The main reasoning is for overhead, temperature, and higher flow injectors let you push more fuel with a shorter duty cycle which ensures fuel is more efficiently timed and sparked.</p>
-      <p>The turbo Miata died when the plug and play harness burned itself after 15,000 miles. The engine was returned to OEM and the turbo will wait for another summer.</p>
+      <p>The fuel system is overkill. It’s there for overhead and temperature, and higher-flow injectors let you push more fuel with a shorter duty cycle.</p>
       </div><!--/box-->
-      <figure><img alt="" src="../assets/workshop/full-build-miata/1.jpg" loading="lazy" decoding="async"></figure>
-      <figure><img alt="" src="../assets/workshop/full-build-miata/2.jpg" loading="lazy" decoding="async"></figure>
-      <figure><img alt="" src="../assets/workshop/full-build-miata/3.jpg" loading="lazy" decoding="async"></figure>
-      <figure><img alt="" src="../assets/workshop/full-build-miata/4.jpg" loading="lazy" decoding="async"></figure>
-      <figure><img alt="" src="../assets/workshop/full-build-miata/5.jpg" loading="lazy" decoding="async"></figure>
-      <figure><img alt="" src="../assets/workshop/full-build-miata/6.jpg" loading="lazy" decoding="async"></figure>
-      <figure><img alt="" src="../assets/workshop/full-build-miata/7.jpg" loading="lazy" decoding="async"></figure>
-      <figure><img alt="" src="../assets/workshop/full-build-miata/8.jpg" loading="lazy" decoding="async"></figure>
-      <h2>2-way Locking Differential:</h2>
-      <div class="text-box">
-      <p>The biggest modification related to driving dynamics is by far the Tomei 2-way LSD. A 2- way differential resists wheel speed difference across the diff on acceleration and deceleration using clutches. The tuning is extremely tedious as it required fabricating a special tool to torque the pre-load &#8216;nuts&#8217;.</p>
-      <p>Engine response and rotation on braking were greatly improved which is important on a &lt;150 hp car. The vehicle resisted &#8220;snapping&#8221; back to straight as 4 corner double wishbone cars like to do. Overall, my ability to move the rear of the car around and trust that it would remain predictable greatly improved confidence in chasing. </p>
+      <figure><img src="../assets/workshop/full-build-miata/6.jpg" alt="Four old injectors in a row above four new 700 cc injectors" loading="lazy" decoding="async"><figcaption>Old injectors on top, the new 700 cc ones below.</figcaption></figure>
+      <h3>The Original Plan</h3>
+      <div class="table-box">
+      <table><thead><tr><th>Day</th><th>Job</th></tr></thead><tbody><tr><td>Jan 2</td><td>Pull the MSM’s engine and take the transmission off</td></tr><tr><td>Jan 3</td><td>Pull the SE’s engine</td></tr><tr><td>Jan 4</td><td>Put the turbo parts on the SE engine and install it</td></tr><tr><td>Jan 5</td><td>Finish the engine and start tuning</td></tr><tr><td>Jan 6</td><td>Tune</td></tr><tr><td>Jan 7</td><td>Tune, and tow the MSM</td></tr></tbody></table>
       </div><!--/box-->
-      <h2>Front Suspension Geometry:</h2>
+      <h3>Pulling the Mazdaspeed Engine</h3>
+      <figure><img src="../assets/workshop/full-build-miata/4.jpg" alt="Engine with a red valve cover and its transmission hanging from a crane over a grey Miata at night" loading="lazy" decoding="async"></figure>
       <div class="text-box">
-      <p>Team tandems drifting is judged on many factors: Vehicle proximity, speed, angle, visual, transition timing, etc. Performance can reasonably be traded of for driver control and visual points which is unique to the sport and creates a series of constraints that must be worked around.</p>
+      <p>We listed a driveshaft bearing mount, then wrote “non-existent” next to it. The Miata doesn’t have one.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/full-build-miata/11.jpg" alt="Notebook page titled MSM engine removal, with ticked checklists and a day-by-day plan at the bottom" loading="lazy" decoding="async"><figcaption>The checklist, with the plan for the week at the bottom.</figcaption></figure>
+      <figure><img src="../assets/workshop/full-build-miata/3.jpg" alt="Red valve cover reading DOHC 16-valve turbo, Mazda, on an engine sitting next to a tire" loading="lazy" decoding="async"></figure>
+      <h3>Putting the Turbo on the SE’s Engine</h3>
+      <div class="text-box">
+      <p>The Mazdaspeed engine is based on the NB1, which had a 9.5:1 compression ratio and no VVT. We kept the SE’s NB2 engine, which has 10:1 and VVT, and bolted the MSM’s oil pan to it because the pan has provisions for the oil return.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/full-build-miata/7.jpg" alt="Engine upside down on a red engine stand with the oil pan off, and a thumbs up in front" loading="lazy" decoding="async"></figure>
+      <div class="text-box">
+      <p>The oil feed is T’d off the oil pressure sensor with AN-to-NPT fittings and a threaded line. Coolant comes from the water pump at the front of the engine.</p>
+      <p>We had boost control wired, but never had it fully running. It just ran on the wastegate, at about 7 to 8 psi.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/full-build-miata/8.jpg" alt="Turbo and manifold bolted to the engine, with a thumbs up and the words More air" loading="lazy" decoding="async"></figure>
+      <figure><img src="../assets/workshop/full-build-miata/1.jpg" alt="Miata engine bay partway through the build, with loose wiring and the intake manifold set aside" loading="lazy" decoding="async"></figure>
+      <h3>Two Cylinders That Wouldn’t Fire</h3>
+      <div class="text-box">
+      <p>We started on an ME221 ECU and could never get two of the cylinders to fire. After a long enough time I just got a Haltech, and it worked immediately. We suspect the ME221 was broken, but we never proved it. I think that’s the ECU we ended up sending back. By the summer we were tuning, alongside learning to tune a GC8.</p>
+      <p>Most of the time went into wiring everything right and making sure all the pins were reading. Then it was idle tuning and PID, and working out whether a bad idle was mechanical, electrical or software.</p>
+      <p>The Haltech software is ridiculously intuitive and has both closed and open loop AFR tuning.</p>
+      </div><!--/box-->
+      <h3>Before Tuning on the Road</h3>
+      <div class="text-box">
+      <p>The ECU looks up fuel and spark in tables, with engine speed along one side and load along the other. Each box is a cell. Road tuning is mostly about sitting in one cell long enough to get it right.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/full-build-miata/14.jpg" alt="Laptop in the car at night showing a color-coded tuning table and a lambda reading of 0.99" loading="lazy" decoding="async"></figure>
+      <h4 class="subhead">Starting Tables</h4>
+      <div class="text-box">
+      <p>With a Haltech and an NB Miata, there were a lot of base tables available to use.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Notebook: Holding the Car in One Cell</h4>
+      <figure><img src="../assets/workshop/full-build-miata/12.jpg" alt="Notebook page on road tuning: smooth throttle, left-foot braking, heat soak, and setting up the VE and ignition tables" loading="lazy" decoding="async"></figure>
+      <h3>Throttle Enrichment</h3>
+      <div class="text-box">
+      <p>When you stab the throttle, <a href="https://support.haltech.com/portal/en/kb/articles/transient-throttle-throttle-pump-explained">the air gets to the engine before the fuel does</a>, so it goes lean for a moment. Enrichment is the extra fuel the ECU adds to cover that gap.</p>
+      <p>We turned on data logging, drove around in 2nd and 3rd, and stabbed the throttle. Then we adjusted it from two things: the air-fuel ratio (AFR) and how the car felt.</p>
+      <p>Keep adjusting until it’s smooth. Above 5,000 rpm you usually won’t see it need any more.</p>
+      <p>Haltech sets the fade as a decay rate, so <a href="https://support.haltech.com/portal/en/kb/articles/tuning">a higher number makes the extra fuel end sooner</a>. Haltech also says to do all this after the steady-state fuel is right.</p>
+      </div><!--/box-->
+      <h4 class="subhead">Notebook: Smooth Is Key</h4>
+      <figure><img src="../assets/workshop/full-build-miata/13.jpg" alt="Notebook page titled Smooth is key, on adjusting throttle enrichment by feel and air-fuel ratio" loading="lazy" decoding="async"></figure>
+      <h3>Ignition Timing</h3>
+      <div class="text-box">
+      <p>The goal in our notes is for cylinder pressure to peak 16 to 18° after top dead centre (TDC). That’s where <a href="https://www.hpacademy.com/courses/efi-tuning-fundamentals/the-tuning-process-tuning-ignition">the piston has the most leverage on the crank</a>.</p>
+      <p>Treat the number as a ballpark. <a href="https://saemobilus.sae.org/content/890759">Honda measured 12 to 14°</a> at best torque in a 1989 paper.</p>
+      </div><!--/box-->
+      <h3>The Road Trip, and What Broke</h3>
+      <div class="text-box">
+      <p>We finished the first tunes on the Miata and the GC8 the night before a 1,500-mile road trip. Driving home at 2 am, the Miata cut out and had to be flat towed to our shop. It was a faulty alternator plug, which we replaced and zip tied.</p>
+      <p>Both cars made it to the U.P. and back with no issues.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/car-camping-highlights/2.jpg" alt="The blue Miata and a white Subaru GC8 parked by tents in the woods" loading="lazy" decoding="async"></figure>
+      <div class="text-box">
+      <p>The turbo setup died after 20,000 miles, when the plug-and-play harness burned itself up. After a semester away from home. The engine is back to stock, and the turbo will wait for another summer.</p>
+      </div><!--/box-->
+      <figure><img src="../assets/workshop/full-build-miata/5.jpg" alt="Close-up of a green circuit board with one wide trace burned between two rows of pins" loading="lazy" decoding="async"></figure>
+      <h3>2-Way Differential</h3>
+      <div class="text-box">
+      <p>The biggest change to how the car drives is by far the Tomei 2-way LSD. It uses clutches to resist a wheel speed difference across the diff, on both acceleration and deceleration. Tuning it is extremely tedious. We had to fabricate a special tool to torque the preload nuts.</p>
+      <p>Engine response and rotation on braking improved a lot, which matters on a car with under 150 hp. The car also resisted snapping back to straight, as four-corner double wishbone cars like to do. Overall, being able to move the rear around and trust it to stay predictable gave me a lot more confidence in chasing.</p>
+      </div><!--/box-->
+      <h3>Front Suspension Geometry</h3>
+      <div class="text-box">
+      <p>Team tandem drifting is judged on proximity, speed, angle, visuals, transition timing and more. Performance can reasonably be traded off for driver control and visual points. That’s unique to the sport, and it creates a series of constraints to work around.</p>
+      <p>The main one is running lower than the stock ride height:</p>
       <ul>
-      <li>Lower than OEM ride height:
-      <ul>
-      <li>In double wishbone, lowering with only coil overs can lead to extension of the roll moment arm from roll center dropping further than COG. This was compensated for with reshaped lower control arm mounts and an adjustable upper control arm.</li>
-      <li>The steering rack becomes misaligned with its mounts on the knuckle. Custom 2 cm spacers were made to lift the steering rack.</li>
+      <li><strong>Roll center:</strong> lowering a double wishbone car with only coilovers can drop the roll center further than the center of gravity, which lengthens the roll moment arm. We compensated with reshaped lower control arm mounts and an adjustable upper control arm.</li>
+      <li><strong>Steering rack:</strong> the rack ends up misaligned with its mounts on the knuckle. We made custom 2 cm spacers to lift it.</li>
       </ul>
-      </li>
-      </ul>
-      <p>These decisions were made using in car measurements, Assetto Corsa simulator data, suspension geometry simulation tools, and OEM Mazda documents.</p>
+      <p>These decisions came from in-car measurements, Assetto Corsa simulator data, suspension geometry tools and Mazda’s own documents.</p>
       </div><!--/box-->
-      <figure><img src="../assets/workshop/full-build-miata/9.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <h2>Data Logger:</h2>
+      <figure><img src="../assets/workshop/full-build-miata/9.jpg" alt="Two front knuckles coated pink, sitting on a cardboard box" loading="lazy" decoding="async"><figcaption>The front knuckles.</figcaption></figure>
+      <h3>Data Logger</h3>
       <div class="text-box">
-      <p>Rasberry pi5, MPU6050, GPS, Camera, Mic&#8230;</p>
+      <p>Raspberry Pi 5, MPU6050, GPS, camera, mic…</p>
+      </div><!--/box-->
+      <h3>Sources</h3>
+      <div class="text-box">
+      <ul>
+      <li>Our notebook, January 2023</li>
+      <li><a href="car-camping-highlights.html">Car Camping Highlights</a>, for the road trip</li>
+      <li><a href="https://support.haltech.com/portal/en/kb/articles/transient-throttle-throttle-pump-explained">Haltech: transient throttle explained</a></li>
+      <li><a href="https://support.haltech.com/portal/en/kb/articles/tuning">Haltech: tuning transient throttle</a></li>
+      <li><a href="https://www.hpacademy.com/courses/efi-tuning-fundamentals/the-tuning-process-tuning-ignition">High Performance Academy: tuning ignition</a></li>
+      <li><a href="https://saemobilus.sae.org/content/890759">Honda R&amp;D, SAE 890759: peak pressure angle at best torque</a></li>
+      </ul>
       </div><!--/box-->
     </main>
   </div>
