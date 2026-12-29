@@ -102,8 +102,7 @@
 
 /* ---------- Sections ---------- */
 
-.amazed__body > section,
-.shelves { margin-top: var(--space-6); }
+.amazed__body > section { margin-top: var(--space-6); }
 
 .shelf__title {
   margin: 0 0 var(--space-3);
@@ -115,67 +114,97 @@
 }
 
 
-/* ---------- In progress: photo cards ---------- */
+/* ---------- Pinned ----------
+   One lead card across the full width, picture beside text, then two
+   smaller cards under it. The size steps down from here to the lists. */
 
-.features {
+.pins {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: var(--space-5) var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
 }
 
-/* Four cards: one row on wide screens, two by two in between. */
-@media (min-width: 40rem) { .features { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 60rem) { .features { grid-template-columns: repeat(4, 1fr); } }
+/* The title link covers its whole card; the other links sit above it. */
+.pin { position: relative; }
+.pin__link { color: inherit; text-decoration: none; }
+.pin__link::after { content: ""; position: absolute; inset: 0; }
+.pin__try a, .pin__posts a { position: relative; z-index: 1; }
 
-.feature {
-  display: block;
-  color: inherit;
-  text-decoration: none;
+.pin__link:focus-visible { outline: none; }
+.pin__link:focus-visible::after { outline: 1px solid var(--text); outline-offset: 4px; }
+
+.pin:has(.pin__link:hover) .pin__link,
+.pin__link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.15em;
 }
 
-.feature__media {
-  aspect-ratio: 4 / 3;
+.pin__media {
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--surface-box);
 }
 
-.feature__media img {
+.pin__media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.feature__name {
+.pin__name {
   margin: var(--space-3) 0 0;
-  font-size: var(--step-3);
+  font-size: 1.75rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
-.feature__desc {
-  margin: var(--space-1) 0 0;
+.pin__what, .pin__did {
+  margin: var(--space-2) 0 0;
   font-size: var(--step-1);
   line-height: 1.45;
+}
+
+.pin__did { color: var(--text-muted); }
+
+.pin--lead { grid-column: 1 / -1; }
+.pin--lead .pin__name { font-size: var(--step-4); line-height: 1.05; }
+.pin--lead .pin__what { margin-top: var(--space-3); font-size: var(--step-2); }
+
+.pin__try { margin: var(--space-3) 0 0; }
+
+.pin__posts {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-1);
+}
+
+.pin__posts a {
+  display: inline-block;
+  padding: 0.15rem 0;
   color: var(--text-muted);
-}
-
-.feature:hover .feature__name,
-.feature:focus-visible .feature__name {
-  text-decoration: underline;
+  text-decoration-color: var(--line);
   text-decoration-thickness: var(--hairline);
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.2em;
 }
 
+.pin__posts a:hover { color: var(--text); text-decoration-color: currentColor; }
 
-/* ---------- Updates and past projects: plain lists ---------- */
-
-.shelves {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--space-6) var(--space-5);
+@media (min-width: 50rem) {
+  .pin--lead {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .pin--lead .pin__media { aspect-ratio: 4 / 3; }
+  .pin--lead .pin__name { margin-top: 0; }
 }
+
+/* ---------- In progress and everything else: plain lists ---------- */
 
 .tiles {
   display: grid;
@@ -185,7 +214,7 @@
 }
 
 .tiles--stack { grid-template-columns: 1fr; }
-.tiles--pinned { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.tiles--bench { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: var(--space-5); }
 
 .tile {
   display: block;
@@ -236,6 +265,25 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
+}
+
+/* Everything else: date, words and a small picture on one line, so a long
+   list stays short and quiet under the pinned cards. */
+@media (min-width: 40rem) {
+  .tiles--log { grid-template-columns: 1fr; }
+  .tiles--log .tile {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) 4.5rem;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-4);
+    align-items: baseline;
+    padding: 0.75rem 0;
+  }
+  .tiles--log .tile > * { grid-column: 2; }
+  .tiles--log .tile > .tile__meta { grid-column: 1; grid-row: 1; }
+  .tiles--log .tile > .tile__pic { grid-column: 3; grid-row: 1 / -1; align-self: center; }
+  .tiles--log .tile__name { font-size: 1.1875rem; }
+  .tiles--log .tile__desc { margin-top: 0; }
 }
 
 a.tile:hover .tile__name,

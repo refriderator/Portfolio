@@ -31,7 +31,10 @@ Static site, no build step. Open `index.html` through any local server
   `<a><img loading="lazy"></a>` to the post's `.gallery`.
 - **Project or update:** copy the template, fill it in, and point a card in
   the Amazed view at it.
-- **Picture on an in-progress card:** put an `<img>` inside `.feature__media`.
+- **Pinned project:** the three `<article class="pin">` cards at the top of the Workshop view. To pin
+  something else, swap the picture, the link, `.pin__what` (what it is) and `.pin__did` (what I did).
+  Take its card out of "Everything else", and put the old one back there by date.
+- **In progress:** one line on where it stands now; update it when that changes.
 - **Preview on a list card:** save a 312 × 234 px crop to `assets/workshop/previews/`, add `tile--pic` to the card's class and an `<img class="tile__pic">` as its last child. Skip it when the post only has charts or numbers.
 
 ## Loading
