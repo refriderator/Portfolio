@@ -115,13 +115,12 @@
 
 
 /* ---------- Pinned ----------
-   One lead card across the full width, picture beside text, then two
-   smaller cards under it. The size steps down from here to the lists. */
+   One wide bar, words left and picture right, then three blocks under it.
+   On a phone the blocks turn into rows with the picture on the right. */
 
 .pins {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 /* The title link covers its whole card; the other links sit above it. */
@@ -155,31 +154,41 @@
 }
 
 .pin__name {
-  margin: var(--space-3) 0 0;
-  font-size: 1.75rem;
+  margin: 0;
+  font-size: var(--step-3);
   font-weight: 500;
   line-height: 1.15;
 }
 
 .pin__what, .pin__did {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-1) 0 0;
   font-size: var(--step-1);
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .pin__did { color: var(--text-muted); }
 
-.pin--lead { grid-column: 1 / -1; }
-.pin--lead .pin__name { font-size: var(--step-4); line-height: 1.05; }
-.pin--lead .pin__what { margin-top: var(--space-3); font-size: var(--step-2); }
+.pin--lead .pin__name { font-size: clamp(1.75rem, 4.5vw, var(--step-4)); line-height: 1.05; }
+.pin--lead .pin__what { margin-top: var(--space-2); }
 
-.pin__try { margin: var(--space-3) 0 0; }
+/* Button and post links share a line, so the bar stays short. */
+.pin__more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.pin__try { flex: none; margin: 0; }
 
 .pin__posts {
-  margin: var(--space-3) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--step-1);
+  font-size: var(--step-0);
 }
 
 .pin__posts a {
@@ -193,16 +202,36 @@
 
 .pin__posts a:hover { color: var(--text); text-decoration-color: currentColor; }
 
-@media (min-width: 50rem) {
-  .pin--lead {
+@media (max-width: 39.99rem) {
+  .pin--lead { display: flex; flex-direction: column-reverse; gap: var(--space-3); }
+  .pin--lead .pin__media { aspect-ratio: 2 / 1; }
+  .pin:not(.pin--lead) {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: var(--space-5);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 7rem;
+    column-gap: var(--space-3);
+    align-items: start;
+    padding-top: var(--space-4);
+    border-top: var(--hairline) solid var(--line);
   }
-  .pin--lead .pin__media { aspect-ratio: 4 / 3; }
-  .pin--lead .pin__name { margin-top: 0; }
+  .pin:not(.pin--lead) .pin__media { grid-column: 2; grid-row: 1; aspect-ratio: 4 / 3; }
+  .pin:not(.pin--lead) .pin__text { grid-column: 1; grid-row: 1; }
 }
+
+@media (min-width: 40rem) {
+  .pins { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+  .pin--lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+  /* The picture is as tall as the words beside it. */
+  .pin--lead .pin__media { position: relative; aspect-ratio: auto; min-height: 10rem; }
+  .pin--lead .pin__media img { position: absolute; inset: 0; }
+  .pin:not(.pin--lead) .pin__name { margin-top: var(--space-3); }
+}
+
 
 /* ---------- In progress and everything else: plain lists ---------- */
 
@@ -214,7 +243,7 @@
 }
 
 .tiles--stack { grid-template-columns: 1fr; }
-.tiles--bench { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: var(--space-5); }
+.tiles--pics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: var(--space-5); }
 
 .tile {
   display: block;
@@ -249,7 +278,7 @@
    its left edge, so rows with and without one still line up. */
 .tile--pic {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  grid-template-columns: minmax(0, 1fr) 7rem;
   grid-template-rows: auto auto auto 1fr;
   column-gap: var(--space-3);
 }
@@ -265,25 +294,6 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
-}
-
-/* Everything else: date, words and a small picture on one line, so a long
-   list stays short and quiet under the pinned cards. */
-@media (min-width: 40rem) {
-  .tiles--log { grid-template-columns: 1fr; }
-  .tiles--log .tile {
-    display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr) 4.5rem;
-    grid-template-rows: auto 1fr;
-    column-gap: var(--space-4);
-    align-items: baseline;
-    padding: 0.75rem 0;
-  }
-  .tiles--log .tile > * { grid-column: 2; }
-  .tiles--log .tile > .tile__meta { grid-column: 1; grid-row: 1; }
-  .tiles--log .tile > .tile__pic { grid-column: 3; grid-row: 1 / -1; align-self: center; }
-  .tiles--log .tile__name { font-size: 1.1875rem; }
-  .tiles--log .tile__desc { margin-top: 0; }
 }
 
 a.tile:hover .tile__name,

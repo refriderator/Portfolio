@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/base.css?v=4">
   <link rel="stylesheet" href="css/landing.css?v=4">
   <link rel="stylesheet" href="css/recruiter.css?v=4">
-  <link rel="stylesheet" href="css/amazed.css?v=8">
+  <link rel="stylesheet" href="css/amazed.css?v=9">
   <!-- Modules: each file gets its own scope, and they run after parsing, in order. -->
   <script type="module" src="js/recruiter.js?v=4"></script><!-- gives posts their ids… -->
   <script type="module" src="js/views.js?v=4"></script><!-- …which views.js then resolves -->
@@ -316,8 +316,8 @@
 
 
   <!-- ============================ WORKSHOP ============================
-       Three pinned projects, then what is in progress, then everything
-       else by date. Every card links to its own page under projects/ or
+       Four pinned projects, then what is in progress, then everything
+       else, newest first. Every card links to its own page under projects/ or
        updates/. -->
   <div class="view amazed" id="amazed" data-view="amazed" hidden>
     <header class="amazed__head">
@@ -349,18 +349,18 @@
     </header>
 
     <main class="amazed__body">
-      <!-- Pinned: the three to read first. The first one is the big card.
+      <!-- Pinned: the four to read first, one wide bar and three blocks.
            To pin something else, swap the picture, the link and the two lines:
            .pin__what says what it is, .pin__did says what I did. -->
       <section aria-labelledby="pinned">
         <h2 class="shelf__title" id="pinned">Pinned</h2>
         <div class="pins">
           <article class="pin pin--lead">
-            <div class="pin__media" aria-hidden="true"><img src="assets/workshop/miata-simulator/1.jpg" alt="" width="1000" height="751" loading="lazy" decoding="async"></div>
             <div class="pin__text">
               <h3 class="pin__name"><a class="pin__link" href="projects/miata-simulator.html">Vehicle Dynamics Simulator</a></h3>
               <p class="pin__what">A 9-degree-of-freedom model of my NB Miata’s suspension that runs in the browser.</p>
               <p class="pin__did">I measured the pickup points, solved the geometry, and checked it against Mazda’s published numbers.</p>
+              <div class="pin__more">
               <p class="pin__try"><a class="action" href="https://refriderator.github.io/Double-Wishbone-Simulator/">Try it</a></p>
               <ul class="pin__posts" aria-label="Posts about the simulator">
                 <li><a href="updates/checking-the-sim-against-the-car.html">Checking the sim against the car</a></li>
@@ -368,22 +368,32 @@
                 <li><a href="updates/fixing-problems-you-created.html">Fixing the problems you create</a></li>
                 <li><a href="updates/double-wishbone-simulator.html">How it works</a></li>
               </ul>
+              </div>
             </div>
+            <div class="pin__media" aria-hidden="true"><img src="assets/workshop/miata-simulator/1.jpg" alt="" width="1000" height="751" loading="lazy" decoding="async"></div>
           </article>
           <article class="pin">
             <div class="pin__media" aria-hidden="true"><img src="assets/workshop/nb-miata/1.jpg" alt="" width="1000" height="552" loading="lazy" decoding="async"></div>
             <div class="pin__text">
               <h3 class="pin__name"><a class="pin__link" href="projects/full-build-miata.html">Turbo Miata</a></h3>
               <p class="pin__what">A full engine build on our competition drift car.</p>
-              <p class="pin__did">I built the fuel, intake, exhaust, oil and coolant systems and tuned it on a Haltech. It did a 1,500-mile road trip the day after it was finished.</p>
+              <p class="pin__did">I built the fuel, intake, exhaust, oil and coolant systems and tuned it on a Haltech. The day after, it did a 1,500-mile road trip.</p>
             </div>
           </article>
           <article class="pin">
-            <div class="pin__media" aria-hidden="true"><img src="assets/workshop/ej20k-ecu-on-a-gc8-ej20g-harness/2.jpg" alt="" style="object-position: top" width="1000" height="755" loading="lazy" decoding="async"></div>
+            <div class="pin__media" aria-hidden="true"><img src="assets/workshop/ej20k-ecu-on-a-gc8-ej20g-harness/2.jpg" alt="" width="1000" height="755" loading="lazy" decoding="async" style="object-position: top"></div>
             <div class="pin__text">
-              <h3 class="pin__name"><a class="pin__link" href="updates/ej20k-ecu-on-a-gc8-ej20g-harness.html">EJ20K swap in a Subaru GC8</a></h3>
-              <p class="pin__what">A newer engine and ECU on the car’s original body harness.</p>
+              <h3 class="pin__name"><a class="pin__link" href="updates/ej20k-ecu-on-a-gc8-ej20g-harness.html">EJ20K swap</a></h3>
+              <p class="pin__what">A newer engine and ECU on a Subaru GC8’s original body harness.</p>
               <p class="pin__did">We moved a four-plug harness onto a three-plug ECU, pin by pin. Once it was wired, it started.</p>
+            </div>
+          </article>
+          <article class="pin">
+            <div class="pin__media" aria-hidden="true"><img src="assets/workshop/wiring-and-testing/3.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="pin__text">
+              <h3 class="pin__name"><a class="pin__link" href="updates/ae86-progress-vast-and-haltech-wiring.html">AE86: Toyota VAST</a></h3>
+              <p class="pin__what">A Haltech wired to the factory ignition on a 4A-GE with Webers.</p>
+              <p class="pin__did">We traced the igniter and distributor signals and built a test harness. Next is power, then the first crank.</p>
             </div>
           </article>
         </div>
@@ -392,26 +402,26 @@
       <!-- In progress: one line each on where it stands now. -->
       <section aria-labelledby="in-progress">
         <h2 class="shelf__title" id="in-progress">In progress</h2>
-        <div class="tiles tiles--bench">
+        <div class="tiles tiles--pics">
           <a class="tile tile--pic" href="projects/wiring-and-testing.html">
             <h3 class="tile__name">Wiring and Testing</h3>
             <p class="tile__desc">AE86 on a Haltech: test harness built, not cranked yet.</p>
-            <img class="tile__pic" src="assets/workshop/wiring-and-testing/3.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/wiring-and-testing/1.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/miata-simulator.html">
             <h3 class="tile__name">Vehicle Dynamics Simulator</h3>
             <p class="tile__desc">Next: compare it with a logged drive.</p>
-            <img class="tile__pic" src="assets/workshop/miata-simulator/2.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/miata-simulator/2.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/nb-miata.html">
             <h3 class="tile__name">NB Miata</h3>
             <p class="tile__desc">Adding a data logger: board flashed, GPS wired in.</p>
-            <img class="tile__pic" src="assets/workshop/nb-miata/2.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/nb-miata/2.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/model-plane.html">
             <h3 class="tile__name">Model Plane</h3>
             <p class="tile__desc">Designing a trainer under 500 g.</p>
-            <img class="tile__pic" src="assets/workshop/model-plane/1.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/model-plane/1.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
         </div>
       </section>
@@ -419,77 +429,60 @@
       <!-- Everything else, newest first. Each card opens its own page. -->
       <section aria-labelledby="everything-else">
         <h2 class="shelf__title" id="everything-else">Everything else</h2>
-        <div class="tiles tiles--log">
-          <a class="tile tile--pic" href="updates/ae86-progress-vast-and-haltech-wiring.html">
-            <span class="tile__meta">Dec 27, 2026</span>
-            <h3 class="tile__name">AE86 Progress: VAST and Haltech Wiring</h3>
-            <p class="tile__desc">Wiring a Haltech to the stock igniter and distributor on a 4A-GE with Webers.</p>
-            <img class="tile__pic" src="assets/workshop/previews/ae86-progress-vast-and-haltech-wiring.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
-          </a>
+        <div class="tiles tiles--pics">
           <a class="tile tile--pic" href="updates/fold-dex-launcher.html">
-            <span class="tile__meta">Oct 24, 2026</span>
             <h3 class="tile__name">FOLD//DEX: the launcher</h3>
             <p class="tile__desc">My own home screen for both screens of the Fold.</p>
-            <img class="tile__pic" src="assets/workshop/previews/fold-dex-launcher.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/fold-dex-launcher.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile" href="updates/qwen-training.html">
-            <span class="tile__meta">Oct 18, 2026</span>
             <h3 class="tile__name">Training a tiny brain for Jarvis</h3>
             <p class="tile__desc">Fine-tuning Qwen3 on a 24 GB Mac, from 8B down to 4B.</p>
           </a>
           <a class="tile tile--pic" href="updates/jarvis.html">
-            <span class="tile__meta">Oct 18, 2026</span>
             <h3 class="tile__name">Jarvis</h3>
             <p class="tile__desc">An assistant in the Mac's notch, and a dock for your windows.</p>
-            <img class="tile__pic" src="assets/workshop/previews/jarvis.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/jarvis.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="updates/just-fitment-for-now.html">
-            <span class="tile__meta">Oct 3, 2026</span>
             <h3 class="tile__name">Just fitment, for now</h3>
             <p class="tile__desc">Car Fitment Tool: see how a wheel and tire sit before you buy.</p>
-            <img class="tile__pic" src="assets/workshop/previews/just-fitment-for-now.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/just-fitment-for-now.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="updates/trainer-plane.html">
-            <span class="tile__meta">Sep 20, 2026</span>
             <h3 class="tile__name">Trainer Plane</h3>
             <p class="tile__desc">A sub-500 g trainer for learning remote-control flight.</p>
-            <img class="tile__pic" src="assets/workshop/previews/trainer-plane.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/trainer-plane.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/esp32-plane-update.html">
-            <span class="tile__meta">Aug 11, 2026</span>
             <h3 class="tile__name">Intro to hobby planes</h3>
             <p class="tile__desc">First steps into hobby planes, flown by an ESP32.</p>
-            <img class="tile__pic" src="assets/workshop/previews/esp32-plane-update.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/esp32-plane-update.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/wheel-tracing.html">
-            <span class="tile__meta">Aug 10, 2026</span>
             <h3 class="tile__name">Wheel Tracing</h3>
             <p class="tile__desc">Tracing a drift through slide, initiation and self-steer.</p>
-            <img class="tile__pic" src="assets/workshop/previews/wheel-tracing.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/wheel-tracing.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/car-camping-highlights.html">
-            <span class="tile__meta">Aug 9, 2026</span>
             <h3 class="tile__name">Car Camping Highlights</h3>
             <p class="tile__desc">Tuning, road trips and camping with the team.</p>
-            <img class="tile__pic" src="assets/workshop/previews/car-camping-highlights.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/car-camping-highlights.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/simulator.html">
-            <span class="tile__meta">Aug 9, 2026</span>
             <h3 class="tile__name">Simulator</h3>
             <p class="tile__desc">My sim rig, and where sim tire physics falls short.</p>
-            <img class="tile__pic" src="assets/workshop/previews/simulator.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/simulator.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/old-project-log.html">
-            <span class="tile__meta">Aug 9, 2026</span>
             <h3 class="tile__name">EFI: Tuning an FC RX-7</h3>
             <p class="tile__desc">Street tuning a 10AE FC RX-7 on an Apexi FC Commander.</p>
-            <img class="tile__pic" src="assets/workshop/previews/old-project-log.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/old-project-log.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
           <a class="tile tile--pic" href="projects/team-ol-photos.html">
-            <span class="tile__meta">2021 – present</span>
             <h3 class="tile__name">Team OL Photos</h3>
             <p class="tile__desc">Events, cars, and the team.</p>
-            <img class="tile__pic" src="assets/workshop/previews/team-ol-photos.jpg" alt="" width="104" height="78" loading="lazy" decoding="async">
+            <img class="tile__pic" src="assets/workshop/previews/team-ol-photos.jpg" alt="" width="112" height="84" loading="lazy" decoding="async">
           </a>
         </div>
       </section>
