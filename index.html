@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/base.css?v=4">
   <link rel="stylesheet" href="css/landing.css?v=4">
   <link rel="stylesheet" href="css/recruiter.css?v=4">
-  <link rel="stylesheet" href="css/amazed.css?v=10">
+  <link rel="stylesheet" href="css/amazed.css?v=11">
   <!-- Modules: each file gets its own scope, and they run after parsing, in order. -->
   <script type="module" src="js/recruiter.js?v=4"></script><!-- gives posts their ids… -->
   <script type="module" src="js/views.js?v=4"></script><!-- …which views.js then resolves -->
@@ -350,8 +350,9 @@
 
     <main class="amazed__body">
       <!-- Pinned: the four to read first, one wide bar and three blocks.
-           To pin something else, swap the picture, the link and the two lines:
-           .pin__what says what it is, .pin__did says what I did. -->
+           To pin something else, swap the picture, the link and the words:
+           .pin__what says what it is, .pin__sub is an optional line under
+           the title. -->
       <section aria-labelledby="pinned">
         <h2 class="shelf__title" id="pinned">Pinned</h2>
         <div class="pins">
@@ -380,9 +381,9 @@
           <article class="pin">
             <div class="pin__media" aria-hidden="true"><img src="assets/workshop/wiring-and-testing/3.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
             <div class="pin__text">
-              <h3 class="pin__name"><a class="pin__link" href="updates/ae86-progress-vast-and-haltech-wiring.html">AE86: Toyota VAST</a></h3>
+              <h3 class="pin__name"><a class="pin__link" href="updates/ae86-progress-vast-and-haltech-wiring.html">AE86 Revival</a></h3>
+              <p class="pin__sub">Weber Carbureted + Toyota VAST</p>
               <p class="pin__what">A Haltech wired to the factory ignition on a 4A-GE with Webers.</p>
-              <p class="pin__did">We traced the igniter and distributor signals and built a test harness. Next is power, then the first crank.</p>
             </div>
           </article>
         </div>

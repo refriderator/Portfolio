@@ -160,13 +160,13 @@
   line-height: 1.15;
 }
 
-.pin__what, .pin__did {
+.pin__what, .pin__sub {
   margin: var(--space-1) 0 0;
   font-size: var(--step-1);
   line-height: 1.4;
 }
 
-.pin__did { color: var(--text-muted); }
+.pin__sub { font-style: italic; color: var(--text-muted); }
 
 .pin--lead .pin__name { font-size: clamp(1.75rem, 4.5vw, var(--step-4)); line-height: 1.05; }
 .pin--lead .pin__what { margin-top: var(--space-2); }
